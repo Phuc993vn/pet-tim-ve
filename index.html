@@ -106,6 +106,30 @@ section{padding:64px 0}
 .dl-step b{display:block;margin-bottom:4px;font-size:14px}
 .dl-step span{font-size:12.5px;color:#ccfbf1}
 
+/* DOWNLOAD — hàng mã QR (ảnh QR tự lưu trên site, không gọi dịch vụ bên thứ ba) */
+.qr-row{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.qr-row img{background:#fff;border-radius:12px;padding:6px;width:150px;height:150px}
+.qr-note{text-align:left;font-size:13px;max-width:300px;line-height:1.55}
+
+/* DOWNLOAD — khối iOS (bản thử nghiệm chưa ký tên) */
+.ios{background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid #334155;border-radius:26px;color:#fff;padding:34px 40px;text-align:center;margin-top:18px;scroll-margin-top:72px}
+@media(max-width:520px){.ios{padding:28px 20px}}
+.ios h2{font-size:clamp(20px,3vw,26px);font-weight:800}
+.ios>p{color:#cbd5e1;margin:10px auto 18px;max-width:580px;font-size:14px;line-height:1.6}
+.ios .dl-meta{color:#94a3b8}
+.ios .qr-note{color:#e2e8f0}
+.ios-tag{display:inline-block;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);color:#fcd34d;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.ios code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:6px;font-size:.92em;color:#fff}
+.ios-guide{margin-top:20px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.ios-guide summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:700;list-style:none}
+.ios-guide summary::-webkit-details-marker{display:none}
+.ios-guide summary::before{content:"▸ ";color:#99f6e4}
+.ios-guide[open] summary::before{content:"▾ "}
+.ios-guide ol{margin:0;padding:0 18px 16px 40px;font-size:13px;color:#cbd5e1;line-height:1.7}
+.ios-guide li{margin-bottom:5px}
+.ios-guide li b{color:#fff}
+.ios p.ios-note{color:#94a3b8;font-size:12px;max-width:640px;margin:16px auto 0;line-height:1.6}
+
 /* FAQ */
 .faq{max-width:720px;margin:0 auto}
 .qa{background:#fff;border:1px solid #f1f5f9;border-radius:14px;margin-bottom:12px;padding:18px 22px}
@@ -135,14 +159,14 @@ footer .law{font-size:11.5px;color:var(--light);max-width:560px;margin:10px auto
 <header class="hero">
   <div class="container hero-in">
     <div>
-      <span class="badge">🐾 Bản thử nghiệm Android — miễn phí</span>
+      <span class="badge">🐾 Miễn phí trên Android • Bản thử nghiệm iOS</span>
       <h1>Cùng đưa bé <span class="accent">về nhà</span></h1>
       <p class="sub">Ứng dụng cộng đồng giúp kết nối người mất chó mèo với người nhặt được — đăng tin nhanh, ghép tin thông minh, nhắn tin an toàn và xác nhận đoàn tụ từ hai phía.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#tai-app">⬇ Tải APK miễn phí</a>
+        <a class="btn btn-primary" href="#tai-app">⬇ Tải miễn phí</a>
         <a class="btn btn-ghost" href="#tinh-nang">Xem tính năng</a>
       </div>
-      <div class="hero-note">Android 7.0 trở lên • Không cần tài khoản Google • Không xin quyền vị trí</div>
+      <div class="hero-note">Android 7.0 trở lên • iOS 15+ (bản thử nghiệm) • Không cần tài khoản Google • Không xin quyền vị trí</div>
     </div>
     <div class="phone-wrap">
       <div class="phone"><div class="screen">
@@ -210,20 +234,46 @@ footer .law{font-size:11.5px;color:var(--light);max-width:560px;margin:10px auto
   <div class="container">
     <div class="dl">
       <h2>⬇ Tải Pet Tìm Về cho Android</h2>
-      <p>Miễn phí hoàn toàn. Bản thử nghiệm v1.0.1 — đã có sẵn 20 bài mẫu để bạn khám phá ngay.</p>
+      <p>Miễn phí hoàn toàn. Bản v1.0.6 — đã có sẵn 20 bài mẫu để bạn khám phá ngay.</p>
       <a class="btn btn-white" href="https://github.com/Phuc993vn/pet-tim-ve/raw/main/PetTimVe-v1.0.6.apk">⬇ Tải APK v1.0.6 (64 MB)</a>
       <div class="dl-meta">Yêu cầu Android 7.0 trở lên • Bản cài đặt ký thử nghiệm</div>
-      <div style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=https%3A%2F%2Fphuc993vn.github.io%2Fpet-tim-ve%2FPetTimVe-v1.0.6.apk" width="150" height="150" alt="QR tải APK" style="background:#fff;border-radius:12px;padding:8px">
-        <div style="text-align:left;font-size:13px;color:#ccfbf1;max-width:300px">
-          <b>📱 Dùng điện thoại?</b> Quét mã QR này bằng camera — mở ra là tải APK trực tiếp, không cần đăng nhập gì cả.
+      <div class="qr-row">
+        <img src="qr-android.png" width="150" height="150" alt="Mã QR tải Pet Tìm Về cho Android" loading="lazy">
+        <div class="qr-note" style="color:#ccfbf1">
+          <b>📱 Dùng điện thoại Android?</b> Mở camera hướng vào mã này, bấm liên kết hiện ra là tải APK ngay — không cần đăng nhập gì cả.
         </div>
       </div>
       <div class="dl-steps">
-        <div class="dl-step"><b>1. Tải file APK</b><span>Bấm nút trên, chờ file tải xuống điện thoại (khoảng 61 MB).</span></div>
+        <div class="dl-step"><b>1. Tải file APK</b><span>Bấm nút trên, chờ file tải xuống điện thoại (khoảng 64 MB).</span></div>
         <div class="dl-step"><b>2. Mở file & cài</b><span>Cho phép "Cài từ nguồn không rõ" lần đầu — chỉ cần một lần.</span></div>
         <div class="dl-step"><b>3. Mở app & khám phá</b><span>Đăng ký tài khoản hoặc đăng nhập tài khoản mẫu để xem sẵn 20 bài demo.</span></div>
       </div>
+    </div>
+
+    <!-- ===================== iOS (bản thử nghiệm, chưa ký tên) ===================== -->
+    <div class="ios" id="ios">
+      <span class="ios-tag">THỬ NGHIỆM SỚM</span>
+      <h2>Dùng iPhone? Bản thử nghiệm cho iOS</h2>
+      <p>Chưa lên App Store. Bạn cần tải file về <b>máy tính</b> rồi cài lên iPhone qua công cụ Sideloadly, ký bằng Apple ID của chính mình — miễn phí.</p>
+      <a class="btn btn-white" href="PetTimVe-v1.0.6-ios-unsigned.ipa">⬇ Tải file iOS v1.0.6 (.ipa, 11.5 MB)</a>
+      <div class="dl-meta">Yêu cầu iOS 15 trở lên • File chưa ký tên — cần ký bằng Apple ID của bạn</div>
+      <div class="qr-row">
+        <img src="qr-ios.png" width="150" height="150" alt="Mã QR mở hướng dẫn cài Pet Tìm Về cho iPhone" loading="lazy">
+        <div class="qr-note">
+          <b>📱 Quét bằng iPhone để mở mục hướng dẫn cài này.</b> iPhone không cài được file .ipa tải trực tiếp từ trình duyệt — bước ký tên phải làm trên máy tính.
+        </div>
+      </div>
+      <details class="ios-guide">
+        <summary>Hướng dẫn cài lên iPhone (khoảng 10 phút)</summary>
+        <ol>
+          <li><b>Tải file</b> <code>.ipa</code> ở trên về máy tính Windows hoặc Mac.</li>
+          <li>Cài <b>Sideloadly</b> từ trang chính thức <code>sideloadly.io</code>. Nếu máy tính chưa nhận ra iPhone, cài thêm iTunes hoặc app Apple Devices.</li>
+          <li>Kết nối iPhone bằng cáp USB. Trên điện thoại, bấm <b>"Tin tưởng máy tính này"</b>.</li>
+          <li>Kéo file <code>.ipa</code> vào Sideloadly, chọn iPhone của bạn, nhập <b>Apple ID</b> rồi bấm <b>Start</b> và chờ khoảng một phút.</li>
+          <li>Mở app lần đầu: vào <b>Cài đặt → General → VPN &amp; Quản lý thiết bị</b>, chọn Apple ID của bạn và bấm tin tưởng.</li>
+        </ol>
+      </details>
+      <p class="ios-note">Lưu ý: với Apple ID miễn phí, app hết hạn sau 7 ngày — cắm cáp và bấm Start lại để gia hạn (tối đa 3 app cùng lúc). Đây là bản thử nghiệm sớm, chưa được kiểm chứng trên nhiều máy iPhone — nếu gặp lỗi vui lòng báo lại. Sideloadly là phần mềm của bên thứ ba, hãy cân nhắc dùng một Apple ID riêng cho việc cài đặt.</p>
     </div>
   </div>
 </section>
@@ -240,7 +290,7 @@ footer .law{font-size:11.5px;color:var(--light);max-width:560px;margin:10px auto
       <div class="qa"><b>App có xin quyền vị trí GPS không?</b><p>Không. Bạn tự chọn khu vực (quận/thành phố) và app chỉ hiển thị vị trí gần đúng ±vài trăm mét — không bao giờ lưu hay hiển thị địa chỉ chính xác.</p></div>
       <div class="qa"><b>Người lạ có thấy số điện thoại của tôi không?</b><p>Không bao giờ. Mọi liên hệ đi qua hệ thống nhắn tin trong ứng dụng; email và SĐT luôn được ẩn mặc định.</p></div>
       <div class="qa"><b>"Đặc điểm riêng bí mật" là gì?</b><p>Khi đăng tin tìm thấy, bạn có thể giữ lại một chi tiết chỉ mình bạn biết (vd: vết sẹo ẩn). Người nhận là chủ thật phải mô tả đúng chi tiết đó qua tin nhắn — giúp chặn kẻ chiếm đoạt thú cưng.</p></div>
-      <div class="qa"><b>Có bản iOS không?</b><p>Đang trong kế hoạch. Chưa có thời điểm chính xác — bản Android đang được hoàn thiện trước.</p></div>
+      <div class="qa"><b>Có bản iOS không?</b><p>Có một bản thử nghiệm sớm cho iPhone (iOS 15 trở lên), chưa lên App Store. Apple không cho cài app ngoài App Store một cách trực tiếp, nên bạn cần cài qua công cụ Sideloadly trên máy tính và ký bằng Apple ID của mình — xem hướng dẫn ở mục <a href="#ios">Tải app</a>. Bản iOS chưa được kiểm chứng trên nhiều máy.</p></div>
       <div class="qa"><b>App có khẳng định tin khớp chắc chắn là cùng một con vật không?</b><p>Không. App chỉ gợi ý "có thể trùng khớp" kèm lý do cụ thể. Quyết định cuối cùng luôn dựa trên đối chiếu của hai bên — app không thay thế xác minh pháp lý.</p></div>
     </div>
   </div>
