@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pet Tìm Về — Cùng đưa bé về nhà | Ứng dụng tìm thú cưng thất lạc</title>
-<meta name="description" content="Pet Tìm Về giúp kết nối người mất chó mèo với người nhặt được. Đăng tin 5 bước, ghép tin thông minh, nhắn tin an toàn, xác nhận đoàn tụ. Tải miễn phí cho Android.">
+<meta name="description" content="Pet Tìm Về giúp kết nối người mất chó mèo với người nhặt được. Đăng tin 5 bước, ghép tin thông minh, nhắn tin an toàn, xác nhận đoàn tụ. Tải miễn phí cho Android; iPhone dùng ngay trên Safari, không cần cài.">
 <style>
 :root{
   --teal:#0F766E; --teal-dark:#115E59; --teal-soft:#F0FDFA; --teal-border:#CCFBF1;
@@ -103,7 +103,8 @@ section{padding:64px 0}
 .dl-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;text-align:left}
 @media(max-width:760px){.dl-steps{grid-template-columns:1fr}}
 .dl-step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px}
-.dl-step b{display:block;margin-bottom:4px;font-size:14px}
+.dl-step>b{display:block;margin-bottom:4px;font-size:14px}
+.dl-step span b{color:#fff}
 .dl-step span{font-size:12.5px;color:#ccfbf1}
 
 /* DOWNLOAD — hàng mã QR (ảnh QR tự lưu trên site, không gọi dịch vụ bên thứ ba) */
@@ -119,6 +120,18 @@ section{padding:64px 0}
 .ios .dl-meta{color:#94a3b8}
 .ios .qr-note{color:#e2e8f0}
 .ios-tag{display:inline-block;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);color:#fcd34d;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.ios-tag.xanh{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.5);color:#6ee7b7}
+/* Khối cài bản riêng (kỹ thuật hơn) thu gọn lại */
+.ios-native{margin-top:18px;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px}
+.ios-native summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:700;list-style:none}
+.ios-native summary::-webkit-details-marker{display:none}
+.ios-native summary::before{content:"▸ ";color:#99f6e4}
+.ios-native[open] summary::before{content:"▾ "}
+.ios-native .noi-dung{padding:0 18px 18px;font-size:13px;color:#cbd5e1;line-height:1.65}
+.ios-native .noi-dung ol{margin:8px 0 0;padding-left:22px}
+.ios-native .noi-dung li{margin-bottom:5px}
+.ios-native .noi-dung li b{color:#fff}
+.ios-native .btn{padding:10px 18px;font-size:13.5px;margin-top:10px}
 .ios code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:6px;font-size:.92em;color:#fff}
 .ios-guide{margin-top:20px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px}
 .ios-guide summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:700;list-style:none}
@@ -159,14 +172,14 @@ footer .law{font-size:11.5px;color:var(--light);max-width:560px;margin:10px auto
 <header class="hero">
   <div class="container hero-in">
     <div>
-      <span class="badge">🐾 Miễn phí trên Android • Bản thử nghiệm iOS</span>
+      <span class="badge">🐾 Miễn phí trên Android • iPhone dùng ngay, không cần cài</span>
       <h1>Cùng đưa bé <span class="accent">về nhà</span></h1>
       <p class="sub">Ứng dụng cộng đồng giúp kết nối người mất chó mèo với người nhặt được — đăng tin nhanh, ghép tin thông minh, nhắn tin an toàn và xác nhận đoàn tụ từ hai phía.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#tai-app">⬇ Tải miễn phí</a>
-        <a class="btn btn-ghost" href="#tinh-nang">Xem tính năng</a>
+        <a class="btn btn-ghost" href="app/">📱 Dùng ngay trên iPhone</a>
       </div>
-      <div class="hero-note">Android 7.0 trở lên • iOS 15+ (bản thử nghiệm) • Không cần tài khoản Google • Không xin quyền vị trí</div>
+      <div class="hero-note">Android 7.0 trở lên tải file APK • iPhone/iPad (iOS 15+): mở bằng Safari, thêm vào Màn hình chính • Không cần tài khoản Google • Không xin quyền vị trí</div>
     </div>
     <div class="phone-wrap">
       <div class="phone"><div class="screen">
@@ -250,30 +263,43 @@ footer .law{font-size:11.5px;color:var(--light);max-width:560px;margin:10px auto
       </div>
     </div>
 
-    <!-- ===================== iOS (bản thử nghiệm, chưa ký tên) ===================== -->
+    <!-- ===================== iPhone: dùng ngay trên Safari ===================== -->
     <div class="ios" id="ios">
-      <span class="ios-tag">THỬ NGHIỆM SỚM</span>
-      <h2>Dùng iPhone? Bản thử nghiệm cho iOS</h2>
-      <p>Chưa lên App Store. Bạn cần tải file về <b>máy tính</b> rồi cài lên iPhone qua công cụ Sideloadly, ký bằng Apple ID của chính mình — miễn phí.</p>
-      <a class="btn btn-white" href="PetTimVe-v1.0.6-ios-unsigned.ipa">⬇ Tải file iOS v1.0.6 (.ipa, 11.5 MB)</a>
-      <div class="dl-meta">Yêu cầu iOS 15 trở lên • File chưa ký tên — cần ký bằng Apple ID của bạn</div>
+      <span class="ios-tag xanh">DÙNG NGAY — KHÔNG CẦN CÀI ĐẶT</span>
+      <h2>Dùng iPhone? Mở Pet Tìm Về ngay trong Safari</h2>
+      <p>Không cần App Store, không cần máy tính, hoàn toàn miễn phí. Quét mã QR hoặc bấm nút bên dưới là app mở ngay. Thêm vào Màn hình chính để có icon và mở toàn màn hình như app thật.</p>
+      <a class="btn btn-white" href="app/">📱 Mở Pet Tìm Về trên iPhone</a>
+      <div class="dl-meta">Dùng bằng Safari trên iPhone/iPad (iOS 15 trở lên) • Miễn phí • Lần mở đầu tải khoảng 10–15 MB, những lần sau mở ngay</div>
       <div class="qr-row">
-        <img src="qr-ios.png" width="150" height="150" alt="Mã QR mở hướng dẫn cài Pet Tìm Về cho iPhone" loading="lazy">
+        <img src="qr-ios.png" width="150" height="150" alt="Mã QR mở Pet Tìm Về ngay trên iPhone" loading="lazy">
         <div class="qr-note">
-          <b>📱 Quét bằng iPhone để mở mục hướng dẫn cài này.</b> iPhone không cài được file .ipa tải trực tiếp từ trình duyệt — bước ký tên phải làm trên máy tính.
+          <b>📱 Mở camera của iPhone, hướng vào mã này</b> rồi bấm vào liên kết hiện ra — app mở ngay trong Safari, không cần cài gì.
         </div>
       </div>
-      <details class="ios-guide">
-        <summary>Hướng dẫn cài lên iPhone (khoảng 10 phút)</summary>
-        <ol>
-          <li><b>Tải file</b> <code>.ipa</code> ở trên về máy tính Windows hoặc Mac.</li>
-          <li>Cài <b>Sideloadly</b> từ trang chính thức <code>sideloadly.io</code>. Nếu máy tính chưa nhận ra iPhone, cài thêm iTunes hoặc app Apple Devices.</li>
-          <li>Kết nối iPhone bằng cáp USB. Trên điện thoại, bấm <b>"Tin tưởng máy tính này"</b>.</li>
-          <li>Kéo file <code>.ipa</code> vào Sideloadly, chọn iPhone của bạn, nhập <b>Apple ID</b> rồi bấm <b>Start</b> và chờ khoảng một phút.</li>
-          <li>Mở app lần đầu: vào <b>Cài đặt → General → VPN &amp; Quản lý thiết bị</b>, chọn Apple ID của bạn và bấm tin tưởng.</li>
-        </ol>
+      <div class="dl-steps">
+        <div class="dl-step"><b>1. Mở bằng Safari</b><span>Quét mã QR hoặc bấm nút trên. Chờ app tải xong (lần đầu hơi lâu một chút), rồi bấm “Bắt đầu ngay”.</span></div>
+        <div class="dl-step"><b>2. Thêm vào Màn hình chính</b><span>Bấm nút Chia sẻ <b>(hộp với mũi tên hướng lên)</b>, cuộn xuống chọn <b>“Thêm vào Màn hình chính”</b> → “Thêm”.</span></div>
+        <div class="dl-step"><b>3. Luôn mở app từ icon đó</b><span>Từ giờ mở Pet Tìm Về bằng icon trên Màn hình chính: full màn hình, không có thanh trình duyệt, dữ liệu được giữ lâu dài.</span></div>
+      </div>
+      <p class="ios-note">Đây là bản web chạy trong trình duyệt nên khác bản cài vài chỗ: tin đăng và tin nhắn được lưu <b>trong trình duyệt của chính máy bạn</b>, chưa đồng bộ với máy khác; app chỉ chạy ở một tab mỗi lần để giữ dữ liệu an toàn; nếu bạn xoá dữ liệu website của Safari thì dữ liệu trong app cũng mất theo — vì vậy hãy <b>thêm vào Màn hình chính ngay từ đầu</b> và luôn mở từ icon đó. Bản này mới, chưa được kiểm chứng trên nhiều máy iPhone — nếu gặp lỗi vui lòng báo lại.</p>
+
+      <!-- Cách khác: cài hẳn app lên iPhone (cần máy tính) — thu gọn vì không bắt buộc -->
+      <details class="ios-native">
+        <summary>Cách khác: cài hẳn app lên iPhone qua máy tính (không bắt buộc)</summary>
+        <div class="noi-dung">
+          <p>Bản cài riêng cho iOS chưa lên App Store. Bạn cần tải file về <b>máy tính</b> rồi cài lên iPhone qua công cụ Sideloadly, ký bằng Apple ID của chính mình — miễn phí.</p>
+          <a class="btn btn-white" href="PetTimVe-v1.0.6-ios-unsigned.ipa">⬇ Tải file iOS v1.0.6 (.ipa, 11.5 MB)</a>
+          <div class="dl-meta">Yêu cầu iOS 15 trở lên • File chưa ký tên — cần ký bằng Apple ID của bạn • iPhone không mở được file này trực tiếp từ trình duyệt</div>
+          <ol>
+            <li><b>Tải file</b> <code>.ipa</code> ở trên về máy tính Windows hoặc Mac.</li>
+            <li>Cài <b>Sideloadly</b> từ trang chính thức <code>sideloadly.io</code>. Nếu máy tính chưa nhận ra iPhone, cài thêm iTunes hoặc app Apple Devices.</li>
+            <li>Kết nối iPhone bằng cáp USB. Trên điện thoại, bấm <b>"Tin tưởng máy tính này"</b>.</li>
+            <li>Kéo file <code>.ipa</code> vào Sideloadly, chọn iPhone của bạn, nhập <b>Apple ID</b> rồi bấm <b>Start</b> và chờ khoảng một phút.</li>
+            <li>Mở app lần đầu: vào <b>Cài đặt → General → VPN &amp; Quản lý thiết bị</b>, chọn Apple ID của bạn và bấm tin tưởng.</li>
+          </ol>
+          <p>Lưu ý: với Apple ID miễn phí, app hết hạn sau 7 ngày — cắm cáp và bấm Start lại để gia hạn (tối đa 3 app cùng lúc). Sideloadly là phần mềm của bên thứ ba, hãy cân nhắc dùng một Apple ID riêng cho việc cài đặt.</p>
+        </div>
       </details>
-      <p class="ios-note">Lưu ý: với Apple ID miễn phí, app hết hạn sau 7 ngày — cắm cáp và bấm Start lại để gia hạn (tối đa 3 app cùng lúc). Đây là bản thử nghiệm sớm, chưa được kiểm chứng trên nhiều máy iPhone — nếu gặp lỗi vui lòng báo lại. Sideloadly là phần mềm của bên thứ ba, hãy cân nhắc dùng một Apple ID riêng cho việc cài đặt.</p>
     </div>
   </div>
 </section>
@@ -286,11 +312,13 @@ footer .law{font-size:11.5px;color:var(--light);max-width:560px;margin:10px auto
     </div>
     <div class="faq">
       <div class="qa"><b>Ứng dụng có miễn phí không?</b><p>Hoàn toàn miễn phí, không quảng cáo, không thu phí tính năng trong bản thử nghiệm.</p></div>
-      <div class="qa"><b>Dữ liệu của tôi nằm ở đâu?</b><p>Trong bản thử nghiệm, tin đăng và tin nhắn lưu ngay trên điện thoại của bạn. Phiên bản cộng đồng (nhiều người thấy tin của nhau) đang được hoàn thiện với backend Firebase bảo mật.</p></div>
+      <div class="qa"><b>Dữ liệu của tôi nằm ở đâu?</b><p>Trong bản thử nghiệm, tin đăng và tin nhắn lưu ngay trên thiết bị của bạn (bản cài: trong bộ nhớ máy; bản web: trong trình duyệt). Phiên bản cộng đồng (nhiều người thấy tin của nhau) đang được hoàn thiện với backend Firebase bảo mật.</p></div>
       <div class="qa"><b>App có xin quyền vị trí GPS không?</b><p>Không. Bạn tự chọn khu vực (quận/thành phố) và app chỉ hiển thị vị trí gần đúng ±vài trăm mét — không bao giờ lưu hay hiển thị địa chỉ chính xác.</p></div>
       <div class="qa"><b>Người lạ có thấy số điện thoại của tôi không?</b><p>Không bao giờ. Mọi liên hệ đi qua hệ thống nhắn tin trong ứng dụng; email và SĐT luôn được ẩn mặc định.</p></div>
       <div class="qa"><b>"Đặc điểm riêng bí mật" là gì?</b><p>Khi đăng tin tìm thấy, bạn có thể giữ lại một chi tiết chỉ mình bạn biết (vd: vết sẹo ẩn). Người nhận là chủ thật phải mô tả đúng chi tiết đó qua tin nhắn — giúp chặn kẻ chiếm đoạt thú cưng.</p></div>
-      <div class="qa"><b>Có bản iOS không?</b><p>Có một bản thử nghiệm sớm cho iPhone (iOS 15 trở lên), chưa lên App Store. Apple không cho cài app ngoài App Store một cách trực tiếp, nên bạn cần cài qua công cụ Sideloadly trên máy tính và ký bằng Apple ID của mình — xem hướng dẫn ở mục <a href="#ios">Tải app</a>. Bản iOS chưa được kiểm chứng trên nhiều máy.</p></div>
+      <div class="qa"><b>Có bản iOS không? Làm sao dùng trên iPhone?</b><p>Có, và không cần cài đặt: mở <a href="app/">bản web của app bằng Safari</a> (hoặc quét mã QR ở mục <a href="#ios">Tải app</a>), chọn “Thêm vào Màn hình chính” — app sẽ có icon riêng và mở full màn hình như app thường. Miễn phí, không cần App Store, không cần Apple ID. Ngoài ra vẫn còn một cách kỹ thuật hơn là cài bản app riêng qua máy tính (Sideloadly), không bắt buộc.</p></div>
+      <div class="qa"><b>Dùng bản web trên iPhone thì dữ liệu nằm ở đâu, có bị mất không?</b><p>Tin đăng, ảnh và tin nhắn được lưu ngay trong trình duyệt của máy bạn (không gửi lên máy chủ nào). Dữ liệu sẽ mất nếu bạn xoá lịch sử/dữ liệu website trong Cài đặt Safari, hoặc dùng chế độ riêng tư (đóng tab là mất). Safari cũng có thể xoá dữ liệu của những trang web mà bạn rất lâu không mở; với app đã <b>thêm vào Màn hình chính</b>, dữ liệu được lưu riêng và ổn định hơn. Vì vậy hãy thêm vào Màn hình chính ngay từ đầu và luôn mở app từ icon đó.</p></div>
+      <div class="qa"><b>Bản web có dùng được khi không có mạng không?</b><p>Có. Sau lần mở đầu, app tự lưu lại nên những lần sau mở rất nhanh và vẫn dùng được khi mất mạng (xem tin đã có, soạn tin…). Chỉ có bản đồ và việc tải bản mới cần mạng.</p></div>
       <div class="qa"><b>App có khẳng định tin khớp chắc chắn là cùng một con vật không?</b><p>Không. App chỉ gợi ý "có thể trùng khớp" kèm lý do cụ thể. Quyết định cuối cùng luôn dựa trên đối chiếu của hai bên — app không thay thế xác minh pháp lý.</p></div>
     </div>
   </div>

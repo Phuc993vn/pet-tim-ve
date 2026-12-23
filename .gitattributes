@@ -1,0 +1,4 @@
+# Đầu ra build của app phải được lưu NGUYÊN VỊ TỪNG BYTE trên Git.
+# Không để Git tự đổi dấu xuống dòng (CRLF <-> LF): chỉ cần lệch một byte trong
+# tệp tài nguyên là app web hỏng trên trang thật.
+app/** -text

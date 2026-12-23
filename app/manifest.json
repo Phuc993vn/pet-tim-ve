@@ -1,0 +1,37 @@
+{
+    "name": "Pet Tìm Về — Cùng đưa bé về nhà",
+    "short_name": "Pet Tìm Về",
+    "description": "Ứng dụng cộng đồng giúp kết nối người mất chó mèo với người tìm thấy.",
+    "lang": "vi",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#F7F9FA",
+    "theme_color": "#0F766E",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
